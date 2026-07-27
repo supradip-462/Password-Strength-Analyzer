@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# SQLite database (contains hashed passwords - not for public repo)
+passwords.db
+
+# Scratch / temp files
+scratchpad_*.md
+walkthrough.md
+
+# Virtual env (if someone creates one)
+venv/
+.env/
+env/
+
+# IDE stuff
+.vscode/
+.idea/

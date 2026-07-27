@@ -1,0 +1,395 @@
+/* style.css - Password Analyzer UI
+   Kept it dark themed since this is a security tool.
+   Fonts: Inter for UI, JetBrains Mono for passwords/code
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0c1017;
+  --card: #131b27;
+  --border: #1e2d42;
+  --blue: #3b82f6;
+  --blue-dark: #2563eb;
+  --green: #10b981;
+  --green-dark: #059669;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  padding: 18px 20px 40px;
+}
+
+/* ---------- header ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 22px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo { font-size: 2rem; }
+
+.brand h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.intern-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.intern-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.intern-id {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- main layout ---------- */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+@media (max-width: 750px) {
+  main { grid-template-columns: 1fr; }
+}
+
+.col { display: flex; flex-direction: column; gap: 18px; }
+
+/* ---------- card ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- input ---------- */
+label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pwd-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 40px 10px 12px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus { border-color: var(--blue); }
+
+#toggleVis {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+}
+
+/* ---------- score bar ---------- */
+.score-section {
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px 14px;
+}
+
+.score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.83rem;
+  margin-bottom: 8px;
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  background: var(--blue);
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* ---------- badge ---------- */
+.badge {
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--border);
+  color: var(--muted);
+}
+.badge.success { background: rgba(16,185,129,.15); color: var(--green); border: 1px solid var(--green); }
+.badge.info    { background: rgba(59,130,246,.15);  color: var(--blue);  border: 1px solid var(--blue);  }
+.badge.warning { background: rgba(245,158,11,.15);  color: var(--yellow); border: 1px solid var(--yellow); }
+.badge.danger  { background: rgba(239,68,68,.15);   color: var(--red);   border: 1px solid var(--red);   }
+
+/* ---------- buttons ---------- */
+.action-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.btn-blue, .btn-outline, .btn-green {
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-blue   { background: var(--blue);  color: #fff; }
+.btn-blue:hover   { background: var(--blue-dark); }
+.btn-green  { background: var(--green); color: #fff; }
+.btn-green:hover  { background: var(--green-dark); }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--muted); }
+
+/* ---------- save message ---------- */
+.save-msg {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.save-msg.ok  { background: rgba(16,185,129,.12); border: 1px solid var(--green); color: var(--green); }
+.save-msg.err { background: rgba(239,68,68,.12);  border: 1px solid var(--red);   color: var(--red);   }
+.hidden { display: none !important; }
+
+/* ---------- username row ---------- */
+.username-row {
+  margin-top: 14px;
+}
+
+/* ---------- stats ---------- */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stat-val {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- checklist ---------- */
+.checklist-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.checks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.chk {
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: rgba(255,255,255,.02);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+.chk.pass { color: var(--green); }
+.chk.fail { color: var(--muted); opacity: 0.7; }
+
+.chk-icon { font-size: 0.9rem; }
+
+/* ---------- tips ---------- */
+.tips-block {
+  background: rgba(245,158,11,.05);
+  border: 1px solid rgba(245,158,11,.2);
+  border-radius: 7px;
+  padding: 12px;
+}
+
+.tips-block ul {
+  padding-left: 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ---------- suggestion list ---------- */
+.suggestion-list {
+  list-style: none;
+}
+
+.suggestion-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+
+.suggestion-list li:last-child { border-bottom: none; }
+
+.sug-info strong {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  display: block;
+}
+
+.sug-info small { color: var(--muted); font-size: 0.72rem; }
+
+.sug-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+.sug-btns button {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-use { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-use:hover { border-color: var(--muted); }
+.btn-save-use { background: var(--green); border: none; color: #fff; }
+.btn-save-use:hover { background: var(--green-dark); }
+
+/* ---------- db log ---------- */
+.db-log {
+  background: #030712;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: #38bdf8;
+  min-height: 90px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.muted-text { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }

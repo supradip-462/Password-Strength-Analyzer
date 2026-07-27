@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Password Strength Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🔐</span>
+      <div>
+        <h1>Password Strength Analyzer</h1>
+        <p>Thiranex Cyber Security Internship &mdash; Task 1</p>
+      </div>
+    </div>
+    <div class="intern-tag">
+      <div class="avatar">SB</div>
+      <div>
+        <p class="intern-name">Supradip Bhattacharjee</p>
+        <p class="intern-id">ID: THX-JUL2726-337</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- left column -->
+    <div class="col">
+      <div class="card">
+        <h2>Enter Password</h2>
+
+        <label for="pwdField">Type a password to test it</label>
+        <div class="pwd-row">
+          <input type="password" id="pwdField" placeholder="e.g. Th1ranex#2026!" autocomplete="off" />
+          <button id="toggleVis" title="Show/Hide">👁</button>
+        </div>
+
+        <!-- live score bar -->
+        <div class="score-section">
+          <div class="score-top">
+            <span>Score: <strong id="scoreNum">—</strong> / 100</span>
+            <span id="ratingLabel" class="badge">—</span>
+          </div>
+          <div class="bar-track">
+            <div id="barFill" class="bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- buttons -->
+        <div class="action-btns">
+          <button class="btn-blue" id="btnAnalyze">Analyze</button>
+          <button class="btn-outline" id="btnSuggest">Suggest Better ⚡</button>
+          <button class="btn-green" id="btnSave">Save to DB 💾</button>
+        </div>
+
+        <!-- save feedback -->
+        <div id="saveMsg" class="save-msg hidden"></div>
+
+        <!-- username field for save -->
+        <div class="username-row">
+          <label for="usernameField">Username (for DB save)</label>
+          <input type="text" id="usernameField" placeholder="your username" value="supradip" />
+        </div>
+      </div>
+
+      <!-- suggestions -->
+      <div class="card" id="suggestCard" style="display:none;">
+        <h2>Stronger Alternatives</h2>
+        <ul id="suggestionList" class="suggestion-list"></ul>
+      </div>
+    </div>
+
+    <!-- right column -->
+    <div class="col">
+      <div class="card">
+        <h2>Analysis Report</h2>
+
+        <!-- quick stats -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <p class="stat-label">Entropy</p>
+            <p class="stat-val" id="entropyVal">—</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Crack Time</p>
+            <p class="stat-val" id="crackVal">—</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">Breach List</p>
+            <p class="stat-val" id="leakVal">—</p>
+          </div>
+        </div>
+
+        <!-- checklist -->
+        <div class="checklist-block">
+          <p class="section-label">Complexity Checklist</p>
+          <div class="checks-grid">
+            <div class="chk" id="chkLen">📏 12+ chars <span class="chk-icon">—</span></div>
+            <div class="chk" id="chkLow">abc lowercase <span class="chk-icon">—</span></div>
+            <div class="chk" id="chkUp">ABC uppercase <span class="chk-icon">—</span></div>
+            <div class="chk" id="chkDig">123 digits <span class="chk-icon">—</span></div>
+            <div class="chk" id="chkSym">!@# symbols <span class="chk-icon">—</span></div>
+          </div>
+        </div>
+
+        <!-- tips -->
+        <div class="tips-block">
+          <p class="section-label" style="color:#f59e0b;">Improvement Tips</p>
+          <ul id="tipsList"><li>Run analysis to see tips here.</li></ul>
+        </div>
+      </div>
+
+      <!-- db panel -->
+      <div class="card">
+        <h2>Database Log</h2>
+        <p class="muted-text">Passwords are hashed with PBKDF2-SHA256 before saving. Reuse of recent passwords is blocked.</p>
+        <div id="dbLog" class="db-log">Ready.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
